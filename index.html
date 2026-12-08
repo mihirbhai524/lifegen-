@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIFEGEN AI · Secure Backend Setup</title>
+  <style>
+    body{margin:0;background:#070812;color:#cbd5e1;font:15px/1.75 Inter,system-ui,sans-serif}
+    main{max-width:900px;margin:auto;padding:56px 24px}
+    a{color:#a78bfa}
+    code,pre{background:#11152a;border:1px solid #ffffff14;border-radius:10px}
+    code{padding:2px 6px;font-size:.92em}
+    pre{padding:18px;overflow:auto;font:13px/1.6 ui-monospace,monospace;color:#e2e8f0}
+    h1,h2{color:#fff} h1{font-size:34px;line-height:1.15;margin:0 0 8px}
+    h2{margin-top:40px;font-size:19px;letter-spacing:.01em}
+    .card{padding:20px;border:1px solid #ffffff12;border-radius:18px;background:#ffffff06;margin:16px 0}
+    .badge{display:inline-block;padding:4px 10px;border-radius:99px;background:#7c3aed22;color:#c4b5fd;font-size:12px}
+    .warn{border-color:#f59e0b40;background:#f59e0b10;color:#fcd34d}
+    ul{padding-left:20px} li{margin:6px 0}
+  </style>
+</head>
+<body><main>
+  <span class="badge">LIFEGEN AI · API documentation</span>
+  <h1>Secure backend setup</h1>
+  <p>The browser never receives provider API keys — the server stores them encrypted and is the only place they are read. This guide documents the real secured contract.</p>
+
+  <div class="card warn"><strong>Security model.</strong> All provider keys live in the server database (AES-256-GCM). The browser stores only non-secret preferences (custom memory, model) in localStorage. All AI requests are routed through the secured backend after an authenticated owner or user session.</div>
+
+  <h2>Required environment variables</h2>
+  <pre>OWNER_SETUP_SECRET   one-time owner provisioning secret (choose a long random value)
+LIFEGEN_ENCRYPTION_KEY optional override for AES-256-GCM key (64-char hex or base64 ≥ 32 bytes)
+LIFEGEN_HOST / LIFEGEN_PORT network listener (default 127.0.0.1:4173)
+LIFEGEN_DB_PATH / LIFEGEN_DATA_DIR data directory (default server/data/)</pre>
+
+  <h2>One-time owner setup (permanently disabled after success)</h2>
+  <pre>POST /api/owner/setup
+{ "setupSecret": "…", "name": "Owner", "email": "owner@example.com", "password": "…" }</pre>
+  <p>Currently requires <code>OWNER_SETUP_SECRET</code> on the server. After one successful completion the endpoint always returns <code>409</code>. The owner role is stored in the database — never in the browser.</p>
+
+  <h2>Authentication endpoints</h2>
+  <pre>POST /api/auth/register   { name, email, password }     → 201 { user }  (role: USER)
+POST /api/auth/login      { email, password }              → 200 { user }
+POST /api/auth/logout    → 200 (invalidates the session server-side)
+GET  /api/auth/me       → 200 { user }  or  401
+POST /api/auth/change-password  { currentPassword, newPassword }</pre>
+
+  <h2>AI endpoints (authenticated)</h2>
+  <pre>POST /api/ai/chat
+   { messages, modelId, language, liveSearchEnabled, temperature, systemPrompt, memory }
+   → { text, sourceBadge, citations[] }
+
+GET  /api/ai/status
+   → { mode, configured, providers[] }</pre>
+
+  <h2>Administrator endpoints (OWNER_ADMIN only)</h2>
+  <pre>GET    /api/admin/providers       → masked provider status (never raw keys)
+PUT    /api/admin/providers/:provider/key   { key } or { endpoint, model, key }
+DELETE /api/admin/providers/:provider/key   → { ok: true, configured: false }
+POST   /api/admin/providers/:provider/test  → real connection test
+GET    /api/admin/summary           → counts only</pre>
+
+  <h2>What the frontend never sees</h2>
+  <ul>
+    <li>Raw provider API keys — never included in any API response.</li>
+    <li>Other users' accounts, sessions, or scores.</li>
+    <li>Stored secrets from <code>provider_settings</code>, even encrypted.</li>
+  </ul>
+
+  <p><a href="/">← Return to LIFEGEN AI</a></p>
+</main></body>
+</html>
