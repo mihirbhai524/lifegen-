@@ -1,0 +1,27 @@
+# LIFEGEN AI — one-command production stack (frontend + API on one origin).
+# Usage: docker compose up --build
+services:
+  lifegen:
+    build: .
+    ports:
+      - "${LIFEGEN_PORT:-4173}:4173"
+    environment:
+      LIFEGEN_HOST: "0.0.0.0"
+      LIFEGEN_PORT: "4173"
+      NODE_ENV: "production"
+      OWNER_SETUP_SECRET: "${OWNER_SETUP_SECRET:-}"
+      LIFEGEN_ENCRYPTION_KEY: "${LIFEGEN_ENCRYPTION_KEY:-}"
+      FRONTEND_ORIGIN: "${FRONTEND_ORIGIN:-}"
+    volumes:
+      # Persistent SQLite database + encryption key (survives restarts/redeploys)
+      - lifegen-data:/app/server/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4173/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  lifegen-data:

@@ -155,3 +155,18 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# LIFEGEN private files
+.env
+.env.*
+!.env.example
+server/data/
+*.key
+Ane LIFEGEN private files
+.env
+.env.*
+!.env.example
+server/
+
+data/
+*.key

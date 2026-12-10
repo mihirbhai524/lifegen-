@@ -1,0 +1,24 @@
+{
+  "name": "LIFEGEN AI — Life, Business & Intelligence",
+  "short_name": "LIFEGEN AI",
+  "description": "A real AI workspace for chat, learning, coding, research and business management.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070812",
+  "theme_color": "#7c3aed",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "AI Chat", "url": "/?view=chat" },
+    { "name": "Team Mode", "url": "/?view=team-mode" },
+    { "name": "Business Dashboard", "url": "/?view=business-dashboard" },
+    { "name": "Daily Planner", "url": "/?view=daily-planner" }
+  ]
+}

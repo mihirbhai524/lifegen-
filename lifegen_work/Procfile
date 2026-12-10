@@ -1,0 +1,6 @@
+# LIFEGEN AI — production process definition.
+# Platforms that honor a Procfile (Heroku, Render, Railway, Dokku, etc.) will
+# boot the BACKEND (Express API + static frontend) instead of a static server.
+# The frontend dist/ must be built first (see render.yaml / Dockerfile, or run
+# `npm run build` before `node server/index.js`).
+web: node server/index.js

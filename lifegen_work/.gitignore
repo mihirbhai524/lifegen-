@@ -1,0 +1,39 @@
+# Dependencies (Render installs these itself)
+node_modules/
+
+# Secrets - NEVER upload these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets.json
+
+# Database and runtime data - NEVER commit these.
+# server/data holds lifegen.db (user accounts + password hashes),
+# the AES encryption key, and SQLite WAL files.
+server/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Build and cache output
+dist/
+.cache/
+coverage/
+
+# Phone and editor junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

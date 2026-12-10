@@ -117,4 +117,4 @@ session (`401` without one) and shop membership (`403` across shops).
 - Sessions: random 32-byte tokens, only SHA-256 stored, httpOnly cookies.
 - DB: SQLite file + WAL, migrations in `server/migrations/`, foreign keys on.
 - CORS: same-origin by default; cross-origin only for `FRONTEND_ORIGIN` origins.
-- No fake login, no localStorage auth, no mock API responses.
+- No fake login, no localStorage auth, no mock API response 
